@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>約會邀請</title>
+<meta name="claude:search" content="A playful pink pixel-art date invitation page. The visitor is asked if they will go on a date; the No button runs away, then they pick a day on a calendar, choose activities, open a love letter and send their answers back by WhatsApp. Like an interactive Valentine's or Christmas date card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--pink:#ff8fbf;--pink2:#ffc2dc;--deep:#c2185b;--ink:#5a1035;--card:#fff5fa;--cloud:#ffe3ef}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(#ff9ec8,#ffbcd9 60%,#ffd6e8);color:var(--ink);font:500 16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:24px 14px 120px;position:relative}
+.px{font-family:"Press Start 2P",monospace}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cl{position:absolute;bottom:-10px;background:var(--cloud);box-shadow:0 -8px 0 0 #fff0f6}
+.ht{position:absolute;color:#fff;opacity:.7;font-size:18px;animation:fl 9s linear infinite}
+@keyframes fl{from{transform:translateY(110vh)}to{transform:translateY(-20vh)}}
+</style>
+<div class="sky" id="sky" aria-hidden="true">
+  <div class="cl" style="left:-4%;width:38%;height:70px"></div>
+  <div class="cl" style="left:28%;width:30%;height:44px"></div>
+  <div class="cl" style="left:52%;width:34%;height:86px"></div>
+  <div class="cl" style="left:80%;width:30%;height:58px"></div>
+</div>
+
+<style>
+.card{position:relative;z-index:1;width:min(440px,100%);background:var(--card);border:4px solid var(--deep);box-shadow:8px 8px 0 #a3134d;padding:28px 22px 26px;text-align:center}
+.cat{width:108px;height:108px;margin:0 auto 14px;background:#fff;border:4px solid var(--deep);padding:8px;box-shadow:4px 4px 0 var(--pink)}
+.cat svg{width:100%;height:100%;display:block;image-rendering:pixelated}
+h1{margin:0 0 6px;font-size:clamp(22px,6vw,28px);font-weight:900;line-height:1.25;color:var(--deep)}
+.sub{margin:0 0 22px;font-size:15px;color:#8a3a60}
+.step{display:none}.step.on{display:block;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.yn{position:relative;height:250px;display:flex;align-items:center;justify-content:center;gap:18px}
+.yes{background:var(--deep);color:#fff;border:4px solid #7a0d3a;box-shadow:4px 4px 0 #7a0d3a;padding:14px 26px;font-size:20px;transition:transform .2s}
+.yes:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #7a0d3a}
+.no{background:#fff;color:var(--deep);border:3px solid var(--deep);padding:8px 14px;font-size:13px;min-height:44px;transition:left .18s,top .18s}
+.no.run{position:absolute;z-index:2}
+.hint{font-size:13px;color:#a34d77;min-height:20px;margin:6px 0 0}
+.btn{background:var(--deep);color:#fff;border:3px solid #7a0d3a;box-shadow:3px 3px 0 #7a0d3a;padding:12px 22px;font-size:16px;font-weight:700;min-height:44px;margin-top:16px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.datebox{display:inline-grid;place-items:center;width:120px;height:120px;background:#fff;border:4px solid var(--deep);box-shadow:4px 4px 0 var(--pink);color:var(--deep);font-weight:900;font-size:18px;line-height:1.2}
+.datebox .px{font-size:34px}
+input[type=date]{font:700 16px "Noto Sans TC",sans-serif;padding:12px;border:3px solid var(--deep);background:#fff;color:var(--ink);width:100%;max-width:260px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:#fff;border:3px solid var(--pink);color:var(--ink);padding:12px 8px;font-size:15px;font-weight:700;min-height:48px}
+.other{width:100%;margin-top:10px}
+#otherTxt{width:100%;margin-top:10px;font:500 16px "Noto Sans TC",sans-serif;padding:12px;border:3px solid var(--deep);background:#fff;color:var(--ink)}
+.opt[aria-pressed=true]{background:var(--deep);border-color:#7a0d3a;color:#fff}
+.letter{text-align:left;background:#fff;border:3px dashed var(--pink);padding:18px 18px 14px;font-size:16px;line-height:1.8;white-space:pre-line;min-height:200px}
+.sign{text-align:right;margin-top:8px;font-weight:700;color:var(--deep)}
+.sum{text-align:left;background:#fff;border:3px solid var(--pink);padding:14px 16px;margin:0 0 6px}
+.sum b{color:var(--deep)}
+.wa{display:inline-block;text-decoration:none;background:#25a35a;color:#fff;border:3px solid #187040;box-shadow:3px 3px 0 #187040;padding:12px 20px;font-weight:700;margin-top:14px}
+.small{font-size:13px;color:#a34d77;margin-top:10px}
+.burst{position:fixed;z-index:5;pointer-events:none;font-size:22px;animation:bu 1.4s ease-out forwards}
+@keyframes bu{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+</style>
+
+<main class="card">
+  <div class="cat" id="cat" aria-label="像素熊仔"></div>
+
+  <section class="step on" id="s1">
+    <h1 id="ask">你願意同小貿貿約會嗎？</h1>
+    <p class="sub">超想同晴晴去玩！</p>
+    <div class="yn" id="yn">
+      <button class="yes px" id="yes">YES</button>
+      <button class="no" id="no">No</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <section class="step" id="s2">
+    <h1>12 月 31 日得唔得閒？</h1>
+    <p class="sub">星期四，除夕夜，一齊倒數</p>
+    <input type="hidden" id="day" value="2026-12-31">
+    <div class="datebox"><span class="px">31</span><span>DEC</span></div>
+    <div><button class="btn" id="go2">得閒！</button></div>
+  </section>
+
+  <section class="step" id="s3">
+    <h1>你想去邊咩呢？</h1>
+    <p class="sub">可以揀多過一樣</p>
+    <div class="opts" id="opts"></div>
+    <button class="opt other" id="otherBtn" aria-pressed="false">其他</button>
+    <input type="text" id="otherTxt" maxlength="40" placeholder="寫低你想做咩" aria-label="其他想做嘅嘢" hidden>
+    <div><button class="btn" id="go3" disabled>決定好喇</button></div>
+  </section>
+
+  <section class="step" id="s4">
+    <h1>仲有一封信畀你</h1>
+    <p class="sub">慢慢睇</p>
+    <div class="letter" id="letter"></div>
+    <div class="sign" id="sign"></div>
+    <button class="btn" id="go4">睇完喇</button>
+  </section>
+
+  <section class="step" id="s5">
+    <h1>約定咗！</h1>
+    <p class="sub">記得話返小貿貿知你揀咗咩</p>
+    <div class="sum" id="sum"></div>
+    <a class="wa" id="wa" href="#">用 WhatsApp 話小貿貿知</a>
+    <div><button class="btn" id="copy">複製答案</button></div>
+    <p class="small" id="copied"></p>
+  </section>
+</main>
+
+<script>
+{
+/* ===== 改呢度就得 ===== */
+const CONFIG = {
+  to: "",                 // 對方名，例如 "Juliet"；留空就唔顯示
+  from: "小貿貿",             // 信尾署名
+  whatsapp: "",           // 你嘅 WhatsApp 號碼（例如 "85291234567"），留空就由對方揀聯絡人
+  activities: ["放 Micah","睇戲","行街","去海邊","睇聖誕燈飾","食甜品"],
+  letter: "其實諗咗好耐點樣問你。\n同你傾偈嘅時候，時間總係過得特別快；見唔到你嘅日子，就會不自覺咁諗起你。\n多謝你肯撳 YES。\n呢一日，我會好好安排，等你開開心心。",
+  noTexts: ["No","真係唔考慮下？","再諗多陣啦","你撳唔到我嘅","YES 喺左邊呀","都話撳 YES 啦"]
+};
+/* ====================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// original pixel bear (each char = one pixel)
+const P = [
+".KKK......KKK.",
+"KPPPK....KPPPK",
+"KPPKKKKKKKKPPK",
+".KKWWWWWWWWKK.",
+".KWWWWWWWWWWK.",
+"KWWWKWWWWKWWWK",
+"KWWWWWWWWWWWWK",
+"KRRWWWKKWWWRRK",
+"KWWWWKWWKWWWWK",
+".KWWWWKKWWWWK.",
+"..KKKKKKKKKK.."];
+const col = {K:"#7a0d3a",W:"#ffffff",P:"#ff8fbf",R:"#ffb3d1"};
+let r = "";
+P.forEach((row,y)=>[...row].forEach((c,x)=>{ if(col[c]) r += `<rect x="${x}" y="${y+1}" width="1.02" height="1.02" fill="${col[c]}"/>`; }));
+$("cat").innerHTML = `<svg viewBox="0 0 ${P[0].length} ${P.length + 2}" shape-rendering="crispEdges">${r}</svg>`;
+
+if (CONFIG.to) $("ask").textContent = CONFIG.to + "，你願意同小貿貿約會嗎？";
+
+// floating hearts
+const sky = $("sky");
+for (let i=0;i<10;i++){ const h=document.createElement("div"); h.className="ht"; h.textContent="♥"; h.style.left=(Math.random()*96)+"%"; h.style.animationDelay=(-Math.random()*9)+"s"; h.style.fontSize=(12+Math.random()*16)+"px"; sky.appendChild(h); }
+
+const show = n => { document.querySelectorAll(".step").forEach(s=>s.classList.remove("on")); $("s"+n).classList.add("on"); };
+const burst = (x,y) => { for(let i=0;i<14;i++){ const b=document.createElement("div"); b.className="burst"; b.textContent=["♥","✦","♡"][i%3]; b.style.left=x+"px"; b.style.top=y+"px"; b.style.color=["#fff","#c2185b","#ff8fbf"][i%3]; b.style.setProperty("--x",(Math.random()*240-120)+"px"); b.style.setProperty("--y",(Math.random()*-200-40)+"px"); document.body.appendChild(b); setTimeout(()=>b.remove(),1500);} };
+
+// step 1: runaway No
+let tries = 0, yesScale = 1;
+const no = $("no"), yn = $("yn"), yes = $("yes");
+const flee = e => {
+  if (e) e.preventDefault();
+  tries++;
+  no.classList.add("run");
+  no.textContent = CONFIG.noTexts[Math.min(tries, CONFIG.noTexts.length-1)];
+  yesScale = Math.min(1 + tries*0.08, 1.4); yes.style.transition = "none"; yes.style.transform = `scale(${yesScale})`;
+  const W = yn.clientWidth - no.offsetWidth, H = yn.clientHeight - no.offsetHeight;
+  let x, y, tries2 = 0;
+  const yb = yes.getBoundingClientRect(), pb = yn.getBoundingClientRect();
+  do { x = Math.random()*Math.max(W,0); y = Math.random()*Math.max(H,0); tries2++; }
+  while (tries2 < 200 && x+no.offsetWidth > yb.left-pb.left-10 && x < yb.right-pb.left+10 && y+no.offsetHeight > yb.top-pb.top-10 && y < yb.bottom-pb.top+10);
+  no.style.left = x+"px"; no.style.top = y+"px";
+  $("hint").textContent = tries > 2 ? "居然仲諗住撳 No……冇辦法相信……" : "";
+};
+no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") flee(); });
+no.addEventListener("pointerdown", flee);
+no.addEventListener("click", flee);
+yes.addEventListener("click", e => { burst(e.clientX, e.clientY); setTimeout(()=>show(2), 450); });
+
+// step 2: date (local today as min)
+$("go2").addEventListener("click", () => show(3));
+
+// step 3: activities
+$("opts").innerHTML = CONFIG.activities.map((a,i)=>`<button class="opt" aria-pressed="false" data-i="${i}">${esc(a)}</button>`).join("");
+const picked = new Set();
+$("opts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const i = +b.dataset.i; picked.has(i) ? picked.delete(i) : picked.add(i);
+  b.setAttribute("aria-pressed", picked.has(i));
+  upd3();
+});
+const otherBtn = $("otherBtn"), otherTxt = $("otherTxt");
+const otherVal = () => otherBtn.getAttribute("aria-pressed") === "true" ? otherTxt.value.trim() : "";
+function upd3(){ $("go3").disabled = picked.size === 0 && !otherVal(); }
+otherBtn.addEventListener("click", () => {
+  const on = otherBtn.getAttribute("aria-pressed") !== "true";
+  otherBtn.setAttribute("aria-pressed", on); otherTxt.hidden = !on;
+  if (on) otherTxt.focus(); upd3();
+});
+otherTxt.addEventListener("input", upd3);
+$("go3").addEventListener("click", () => { show(4); typeLetter(); });
+
+// step 4: typed letter
+let typed = false;
+function typeLetter(){
+  if (typed) return; typed = true;
+  const el = $("letter"), txt = CONFIG.letter;
+  $("sign").textContent = "—— " + CONFIG.from;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { el.textContent = txt; return; }
+  let i = 0; const tick = () => { el.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(tick, 45); }; tick();
+}
+$("go4").addEventListener("click", () => { $("letter").textContent = CONFIG.letter; show(5); summary(); });
+
+// step 5: summary + send back
+let answer = "";
+function summary(){
+  const [y,m,d] = $("day").value.split("-").map(Number);
+  const wd = "日一二三四五六"[new Date(y, m-1, d).getDay()];
+  const acts = [...picked].sort((a,b)=>a-b).map(i=>CONFIG.activities[i]);
+  if (otherVal()) acts.push(otherVal());
+  answer = `我撳咗 YES，31 號得閒！\n日子：${m} 月 ${d} 日（星期${wd}）\n想做：${acts.join("、")}`;
+  $("sum").innerHTML = `<div><b>日子：</b>${m} 月 ${d} 日（星期${wd}）</div><div><b>想做：</b>${esc(acts.join("、"))}</div>`;
+  const num = CONFIG.whatsapp.replace(/\D/g,"");
+  $("wa").href = `https://wa.me/${num}?text=${encodeURIComponent(answer)}`;
+}
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(answer); $("copied").textContent = "已複製，貼返畀佢就得"; }
+  catch { $("copied").textContent = "複製唔到，截圖傳返畀佢都得"; }
+});
+}
+</script>
+</body>
+</html>
